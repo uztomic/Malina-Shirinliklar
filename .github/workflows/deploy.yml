@@ -1,9 +1,10 @@
-# `main` ga har push qilinganda saytni qurib, tayyor fayllarni
-# `gh-pages` tarmog'iga joylaydi. GitHub Pages o'sha tarmoqdan tarqatadi.
+# `main` ga har push qilinganda saytni quradi va IKKI YO'L bilan tarqatadi:
+#   1) tayyor fayllarni `gh-pages` tarmog'iga push qiladi;
+#   2) o'sha fayllarni Pages artefakti sifatida ham yuklaydi.
 #
-# Bir martalik sozlash (repo Settings):
-#   Settings → Pages → Build and deployment → Source: "Deploy from a branch"
-#   Branch: gh-pages  /  (root)  → Save
+# Shu sababli repo Settings → Pages da qaysi variantni tanlasangiz ham ishlaydi:
+#   • Source: "Deploy from a branch" → Branch: gh-pages / (root)   ← tavsiya
+#   • Source: "GitHub Actions"
 name: Deploy to GitHub Pages
 
 on:
@@ -13,13 +14,15 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,9 +39,12 @@ jobs:
           VITE_BASE: /Malina-Shirinliklar/
         run: npm run build
 
-      - name: Publish to gh-pages
+      - name: Prepare output
+        run: touch dist/.nojekyll
+
+      # ── 1-yo'l: gh-pages tarmog'i ──
+      - name: Publish to gh-pages branch
         run: |
-          touch dist/.nojekyll
           cd dist
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
@@ -49,3 +55,22 @@ jobs:
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── 2-yo'l: Pages artefakti ──
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # Pages manbasi "GitHub Actions" bo'lsa shu ish saytni joylaydi.
+  # "Deploy from a branch" bo'lsa bu qadam o'tmaydi — bu normal, xato hisoblanmaydi.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
