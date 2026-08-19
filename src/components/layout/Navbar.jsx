@@ -48,7 +48,9 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.7, ease: [0.21, 0.6, 0.35, 1], delay: 0.1 }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          solid ? "glass shadow-soft" : "bg-transparent"
+          solid
+            ? "glass shadow-soft backdrop-blur-xl backdrop-saturate-150"
+            : "bg-transparent"
         }`}
       >
         <nav className="container-x flex h-[72px] items-center justify-between gap-4 lg:h-20">

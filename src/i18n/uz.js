@@ -45,6 +45,7 @@ export default {
     title: "Shirinlik — bu kayfiyat",
     p1: "Malina — Farg'ona vodiysining shirinliklar olami. Biz har bir tortni buyurtmachining bayramiga atab, qo'lda tayyorlaymiz: hech qanday konservant, faqat yangi sut, sariyog', yangi mevalar va sabr.",
     p2: "Bugun bizni 21 mingdan ortiq odam kuzatib boradi, uchta filialimiz har kuni ertalab soat 8 dan kechqurun 21 gacha eshiklarini ochadi. Har bir mijoz — bizning mehmonimiz.",
+    imageAlt: "Qandolatchimiz tortni qo'lda bezayapti",
     features: [
       { title: "Tabiiy tarkib", text: "Konservantsiz, har kuni yangi pishiriladi" },
       { title: "Qo'lda tayyorlanadi", text: "Har bir bezak qandolatchi qo'li bilan" },

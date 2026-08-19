@@ -22,3 +22,4 @@ parvarda.jpg  ←  https://images.pexels.com/photos/6184992/pexels-photo-6184992
 malina-choy.jpg  ←  https://images.pexels.com/photos/10802281/pexels-photo-10802281.jpeg
 kok-choy.jpg  ←  https://images.pexels.com/photos/12898335/pexels-photo-12898335.jpeg
 hero.jpg  ←  https://images.pexels.com/photos/29653164/pexels-photo-29653164/free-photo-of-delicious-cheesecake-with-fresh-berry-topping.jpeg
+about.jpg  ←  https://images.pexels.com/photos/3983578/pexels-photo-3983578.jpeg

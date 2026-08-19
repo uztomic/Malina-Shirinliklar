@@ -45,6 +45,7 @@ export default {
     title: "Sweetness is a mood",
     p1: "Malina is the Fergana Valley's world of sweets. Every cake is made by hand for a particular celebration: no preservatives, only fresh milk, butter, ripe fruit and patience.",
     p2: "More than 21,000 people follow us today, and our three branches open their doors daily from 8:00 to 21:00. Every customer is our guest.",
+    imageAlt: "Our pastry chef decorating a cake by hand",
     features: [
       { title: "Natural ingredients", text: "No preservatives, baked fresh daily" },
       { title: "Made by hand", text: "Every decoration piped by a pastry chef" },

@@ -4,6 +4,7 @@ import Reveal, { RevealGroup, RevealItem } from "../ui/Reveal";
 import Berry from "../ui/Berry";
 import { useLang } from "../../i18n";
 import { site } from "../../data/site";
+import { asset } from "../../lib/asset";
 
 const ICONS = [Leaf, HandHeart, Award, Timer];
 
@@ -26,34 +27,41 @@ export default function About() {
             {/* orqa kartochka */}
             <div className="absolute inset-x-8 bottom-0 top-10 rotate-[-6deg] rounded-[2.5rem] bg-gradient-to-br from-malina-200 to-malina-300 shadow-soft" />
 
-            {/* asosiy kartochka */}
+            {/* asosiy kartochka — qandolatchimiz ish ustida */}
             <div className="absolute inset-x-4 bottom-6 top-4 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-malina-600 via-malina-800 to-malina-950 shadow-lift">
+              <img
+                src={asset("/images/about.jpg")}
+                alt={t("about.imageAlt")}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+
+              {/* pastdagi matn o'qilishi uchun qatlam */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 opacity-[0.18]"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 30% 30%, #fff 2px, transparent 2px)",
-                  backgroundSize: "38px 38px",
-                }}
+                className="absolute inset-0 bg-gradient-to-t from-malina-950 via-malina-950/55 to-transparent"
               />
               <div
                 aria-hidden="true"
                 className="absolute -right-16 -top-16 size-56 rounded-full bg-crown/20 blur-2xl"
               />
 
-              <div className="relative flex h-full flex-col items-center justify-center gap-6 p-8 text-center">
+              <div className="relative flex h-full flex-col items-center justify-end gap-3 p-8 pb-10 text-center">
                 <motion.div
                   animate={reduced ? {} : { rotate: [0, 5, 0, -5, 0] }}
                   transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <Berry className="size-28 drop-shadow-2xl sm:size-36" />
+                  <Berry className="size-14 drop-shadow-2xl sm:size-16" />
                 </motion.div>
 
-                <p className="font-display text-3xl font-bold italic text-white sm:text-4xl">
+                <p className="font-display text-3xl font-bold italic text-white drop-shadow sm:text-4xl">
                   {site.name}
                 </p>
-                <p className="max-w-[16rem] text-sm leading-relaxed text-white/70">
+                <p className="max-w-[17rem] text-sm leading-relaxed text-white/80">
                   {t("footer.about")}
                 </p>
               </div>
