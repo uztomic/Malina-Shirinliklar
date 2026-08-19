@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MALINA — brend dizayn tizimi
+   ============================================================ */
+@theme {
+  /* Brend ranglari (logodan olingan) */
+  --color-malina-50: #FDF4F8;
+  --color-malina-100: #FBE8F1;
+  --color-malina-200: #F9D9E7;
+  --color-malina-300: #F2AFCB;
+  --color-malina-400: #E4468C;
+  --color-malina-500: #D63384;
+  --color-malina-600: #C02570;
+  --color-malina-700: #A81B5D;
+  --color-malina-800: #8E1149;
+  --color-malina-900: #6E0F3A;
+  --color-malina-950: #440722;
+
+  --color-crown: #F5C542;
+  --color-crown-dark: #D9A518;
+  --color-ink: #2B0A1B;
+  --color-ink-soft: #6B4356;
+  --color-cream: #FFFBFC;
+
+  /* Shriftlar */
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Soyalar */
+  --shadow-soft: 0 4px 24px -6px rgb(168 27 93 / 0.12);
+  --shadow-card: 0 10px 40px -12px rgb(168 27 93 / 0.22);
+  --shadow-glow: 0 0 60px -10px rgb(214 51 132 / 0.45);
+  --shadow-lift: 0 24px 60px -20px rgb(110 15 58 / 0.35);
+
+  /* Animatsiyalar */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-rev: marquee-rev 32s linear infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-float-mid: float-mid 6.5s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-gradient: gradient-pan 14s ease infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-26px) rotate(6deg); }
+  }
+  @keyframes float-mid {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(-5deg); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    70% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+/* ============================================================
+   Global
+   ============================================================ */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-malina-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--color-malina-500);
+    color: white;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: var(--color-malina-100); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-malina-500), var(--color-malina-700));
+    border-radius: 99px;
+    border: 2px solid var(--color-malina-100);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-malina-700); }
+
+  /* Fokus — klaviatura bilan yurganda ko'rinadi */
+  :focus-visible {
+    outline: 3px solid var(--color-malina-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  input, textarea, select, button { font-family: inherit; }
+
+  /* iOS'da 16px dan kichik input zoom qilib yuboradi */
+  input, textarea, select { font-size: 16px; }
+}
+
+/* ============================================================
+   Yordamchi klasslar
+   ============================================================ */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; }
+}
+
+@layer components {
+  .text-gradient {
+    background: linear-gradient(120deg, var(--color-malina-700), var(--color-malina-400) 45%, var(--color-malina-800));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: color-mix(in srgb, white 88%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
+
+  .glass-dark {
+    background: color-mix(in srgb, var(--color-malina-950) 55%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Kartochka ustidagi yorug'lik nuri (tilt bilan birga) */
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.32),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .sheen:hover::after { opacity: 1; }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Nuqta-naqsh fon */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-malina-300) 60%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============================================================
+   Harakatni kamaytirish (reduced motion)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
