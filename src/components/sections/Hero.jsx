@@ -7,6 +7,7 @@ import { useLang } from "../../i18n";
 import { useCart } from "../../context/CartContext";
 import { site } from "../../data/site";
 import { isOpenNow } from "../../lib/format";
+import { asset } from "../../lib/asset";
 
 export default function Hero() {
   const { t } = useLang();
@@ -188,22 +189,32 @@ export default function Hero() {
               aria-hidden="true"
               className="absolute inset-0 animate-spin-slow rounded-full border-2 border-dashed border-malina-300/70"
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-[8%] rounded-full bg-gradient-to-br from-malina-600 via-malina-800 to-malina-950 shadow-lift"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-[8%] rounded-full opacity-20"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 25% 25%, #fff 2px, transparent 2px)",
-                backgroundSize: "40px 40px",
-              }}
-            />
+            {/* Asosiy surat */}
+            <div className="absolute inset-[8%] overflow-hidden rounded-full shadow-lift ring-8 ring-white/70">
+              <img
+                src={asset("/images/hero.jpg")}
+                alt={t("hero.imageAlt")}
+                width="1200"
+                height="1200"
+                fetchPriority="high"
+                className="size-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+              {/* brend ohangini beruvchi yengil qatlam */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-tr from-malina-900/45 via-malina-700/10 to-transparent"
+              />
+            </div>
 
-            <div className="absolute inset-[8%] grid place-items-center">
-              <Berry className="size-[60%] drop-shadow-2xl" />
+            {/* surat yuklanmasa ham doira bo'sh qolmasin */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-[8%] -z-10 grid place-items-center rounded-full bg-gradient-to-br from-malina-600 via-malina-800 to-malina-950"
+            >
+              <Berry className="size-[55%] opacity-90" />
             </div>
 
             {/* suzuvchi kartochkalar */}

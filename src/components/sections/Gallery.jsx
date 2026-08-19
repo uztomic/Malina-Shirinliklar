@@ -13,7 +13,7 @@ import { site } from "../../data/site";
 const PICKS = [
   "malina-cheesecake",
   "red-velvet",
-  "makaron",
+  "napoleon",
   "tiramisu",
   "bayram-torti",
   "choco-fudge",

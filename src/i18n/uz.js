@@ -24,6 +24,7 @@ export default {
       "Premium tortlar, nafis desertlar va milliy shirinliklar. Har kuni yangi pishiriladi, faqat tabiiy mahsulotlardan.",
     ctaOrder: "Buyurtma berish",
     ctaMenu: "Menyuni ko'rish",
+    imageAlt: "Malina chizkeyk — firmaviy shirinligimiz",
     scroll: "Pastga suring",
     liveNow: "Hozir ochiq",
     closedNow: "Hozir yopiq",

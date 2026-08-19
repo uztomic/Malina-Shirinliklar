@@ -52,9 +52,16 @@ Barcha o'zgaruvchan ma'lumot `src/data/` ichida — **kodga tegish shart emas**:
 
 - **Logo:** `public/logo.png` (Instagram avatari, kvadrat PNG).
   Fayl bo'lmasa — SVG malina belgisi ko'rsatiladi, sayt buzilmaydi.
+- **Bosh sahifa surati:** `public/images/hero.jpg`
 - **Mahsulot rasmlari:** `public/images/products/` ichiga, `products.js` dagi
   `image` maydonidagi nom bilan. Rasm topilmasa — brend ranglaridagi chiroyli
   gradient placeholder chiziladi.
+
+> ⚠️ **Hozirgi rasmlar vaqtinchalik.** Ular Pexels'dan olingan professional
+> stok fotolar (bepul litsenziya, tijoratda ham ishlatsa bo'ladi — qarang
+> `public/images/products/CREDITS.txt`). Bular boshqa qandolatxonalarning
+> mahsulotlari, shuning uchun iloji boricha tezroq **o'z tortlaringiz surati**
+> bilan almashtiring: faylni xuddi shu nom bilan ustiga yozing, kod tegilmaydi.
 
 ### Narx
 

@@ -24,6 +24,7 @@ export default {
       "Premium cakes, refined desserts and traditional sweets. Baked fresh every day from natural ingredients only.",
     ctaOrder: "Place an order",
     ctaMenu: "View the menu",
+    imageAlt: "Raspberry cheesecake — our signature dessert",
     scroll: "Scroll down",
     liveNow: "Open now",
     closedNow: "Closed now",
