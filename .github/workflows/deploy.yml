@@ -1,4 +1,9 @@
-# Har safar `main` ga push qilinganda saytni qurib, GitHub Pages'ga joylaydi.
+# `main` ga har push qilinganda saytni qurib, tayyor fayllarni
+# `gh-pages` tarmog'iga joylaydi. GitHub Pages o'sha tarmoqdan tarqatadi.
+#
+# Bir martalik sozlash (repo Settings):
+#   Settings → Pages → Build and deployment → Source: "Deploy from a branch"
+#   Branch: gh-pages  /  (root)  → Save
 name: Deploy to GitHub Pages
 
 on:
@@ -7,16 +12,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,21 +36,16 @@ jobs:
           VITE_BASE: /Malina-Shirinliklar/
         run: npm run build
 
-      # `enablement: true` — Pages sozlamasini workflow o'zi yoqadi
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to gh-pages
+        run: |
+          touch dist/.nojekyll
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "deploy: ${GITHUB_SHA::7}"
+          git push -q --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

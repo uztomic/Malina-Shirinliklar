@@ -77,11 +77,16 @@ deb chiqadi (buyurtmaga tayyorlanadigan tortlar uchun).
 
 ## Joylashtirish (deploy)
 
-`main` ga har push qilinganda GitHub Actions saytni avtomatik qurib, GitHub
-Pages'ga joylaydi (`.github/workflows/deploy.yml`).
+`main` ga har push qilinganda GitHub Actions saytni avtomatik qurib, tayyor
+fayllarni `gh-pages` tarmog'iga joylaydi (`.github/workflows/deploy.yml`).
 
-**Birinchi marta bir martalik sozlash kerak:**
-`Settings` → `Pages` → `Build and deployment` → `Source` = **GitHub Actions**.
+**Birinchi marta bir martalik sozlash kerak** (buni faqat repo egasi qila oladi):
+
+`Settings` → `Pages` → `Build and deployment` →
+`Source` = **Deploy from a branch** → `Branch` = **gh-pages** / **(root)** → `Save`
+
+1–2 daqiqadan so'ng sayt https://uztomic.github.io/Malina-Shirinliklar/ da ochiladi.
+Keyingi har bir `git push` avtomatik yangilaydi.
 
 O'z domeningizga (masalan `malinashirinliklari.uz`) ko'chirmoqchi bo'lsangiz —
 Netlify yoki Vercel'ga ulang, u yerda `VITE_BASE` kerak emas, sayt ildizda
